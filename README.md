@@ -35,3 +35,18 @@
 - Служебный файл `.git/HEAD` хранит ссылку на текущую ветку (например, `ref: refs/heads/master`).
 - Файл ветки (`.git/refs/heads/master`) содержит хеш последнего коммита.
 - В командах Git вместо хеша последнего коммита можно передавать слово `HEAD`.
+
+## 7. Статусы и жизненный цикл файлов
+- `untracked` — новый файл, за которым Git ещё не следит.
+- `tracked` — файл, уже зафиксированный в коммите или добавленный в индекс.
+- `staged` (`index` / `cache`) — изменения подготовлены к следующему коммиту (`Changes to be committed`).
+- `modified` — отслеживаемый файл изменён, но новая версия ещё не в индексе (`Changes not staged for commit`).
+
+```mermaid
+graph LR;
+  untracked -- "git add" --> staged;
+  staged -- "git commit" --> tracked;
+  tracked -- "изменение файла" --> modified;
+  modified -- "git add" --> staged;
+  staged -- "изменение файла" --> modified;
+```
